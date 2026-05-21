@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>与老友半年对话报</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d4c5; padding: 30px 0; font-family: 'Noto Serif SC', 'Songti SC', serif; color: #111; }
+  .page {
+    width: 1200px; height: 1697px; margin: 0 auto 30px;
+    background: #fdfcf8; padding: 28px 34px 24px;
+    display: flex; flex-direction: column;
+    box-shadow: 0 6px 32px rgba(0,0,0,.18);
+    position: relative;
+  }
+  .masthead-top { border-top: 8px solid #000; padding-top: 14px; }
+  .masthead-grid {
+    display: grid; grid-template-columns: 320px 240px 1fr; gap: 22px; padding-bottom: 14px;
+    border-bottom: 2px solid #000;
+  }
+  .mast-name { font-family: 'Noto Serif SC'; font-weight: 900; font-size: 78px; color: #b51d1d; line-height: 1; letter-spacing: -2px; }
+  .mast-pinyin { font-family: 'Playfair Display'; font-size: 12px; letter-spacing: 6px; color: #555; margin-top: 6px; }
+  .mast-slogan { font-size: 11px; color: #444; margin-top: 18px; letter-spacing: 2px; line-height: 1.7; }
+  .mast-box { border: 1px solid #000; padding: 10px 12px; font-size: 10.5px; line-height: 1.85; align-self: start; }
+  .mast-box .big { font-family: 'Playfair Display'; font-size: 26px; font-weight: 700; letter-spacing: 2px; display: block; text-align: center; margin: 4px 0; }
+  .mast-box .row { display: flex; justify-content: space-between; color: #333; }
+  .mast-right .kicker { font-size: 11px; letter-spacing: 6px; color: #b51d1d; font-weight: 700; }
+  .mast-right h1 { font-family: 'Noto Sans SC'; font-size: 30px; font-weight: 900; line-height: 1.25; margin-top: 8px; letter-spacing: -1px; }
+  .mast-right .opening { column-count: 3; column-gap: 16px; font-size: 10.5px; line-height: 1.8; margin-top: 12px; text-align: justify; }
+  .mast-right .opening::first-letter { font-size: 28px; color: #b51d1d; font-weight: 900; float: left; line-height: 1; padding: 3px 6px 0 0; }
+
+  .hero-row { display: grid; grid-template-columns: 2fr 1fr; gap: 22px; margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid #000; }
+  .hero { display: flex; flex-direction: column; }
+  .hero-eyebrow { font-size: 10px; letter-spacing: 5px; color: #b51d1d; font-weight: 700; }
+  .hero-title { font-family: 'Noto Sans SC'; font-size: 28px; font-weight: 900; line-height: 1.3; margin-top: 8px; }
+  .hero-deck { font-family: 'Noto Serif SC'; font-style: italic; font-size: 16px; color: #555; margin-top: 6px; line-height: 1.5; }
+  .hero-meta { font-size: 10px; color: #666; margin-top: 10px; letter-spacing: 1.5px; }
+  .hero-cast { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .chip { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+  .avatar { width: 28px; height: 28px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; color: white; font-family: 'Noto Sans SC'; font-weight: 700; font-size: 12px; flex-shrink: 0; }
+  .avatar.lg { width: 44px; height: 44px; font-size: 18px; border-radius: 6px; }
+  .a1 { background: linear-gradient(135deg,#4a6fa5,#3b5680); }
+  .a2 { background: linear-gradient(135deg,#c97064,#a04a3f); }
+  .a3 { background: linear-gradient(135deg,#6b8e6b,#4f6f4f); }
+  .a4 { background: linear-gradient(135deg,#b8924e,#8a6a30); }
+  .a5 { background: linear-gradient(135deg,#7a6da7,#564a82); }
+  .a6 { background: linear-gradient(135deg,#3d8f8d,#226b69); }
+  .a7 { background: linear-gradient(135deg,#d1854f,#a55f2d); }
+  .a8 { background: linear-gradient(135deg,#9a3d5a,#6f2640); }
+
+  .hero-body { column-count: 3; column-gap: 16px; font-size: 11px; line-height: 1.75; text-align: justify; margin-top: 14px; }
+  .hero-body p { margin-bottom: 8px; }
+  .hero-body p::first-letter { font-size: 22px; color: #b51d1d; font-weight: 900; float: left; line-height: 1; padding: 2px 5px 0 0; }
+  .quotes-box { flex: 1; border-left: 3px solid #b51d1d; padding: 8px 12px; margin-top: 14px; display: flex; flex-direction: column; justify-content: space-around; gap: 8px; }
+  .quote { font-size: 11.5px; line-height: 1.6; font-style: italic; color: #222; }
+  .quote .src { display: block; font-style: normal; font-size: 10px; color: #888; letter-spacing: 1px; margin-top: 3px; }
+  .produced { border-top: 2px solid #b51d1d; border-bottom: 2px solid #b51d1d; padding: 8px 0; margin-top: 14px; font-size: 10.5px; line-height: 1.7; }
+  .produced .label { display: inline-block; background: #b51d1d; color: white; padding: 2px 8px; font-size: 9.5px; letter-spacing: 3px; margin-right: 8px; }
+
+  .side-card { display: flex; flex-direction: column; gap: 12px; }
+  .side-banner { background: #1f2d4a; color: white; padding: 6px 10px; font-size: 13px; letter-spacing: 3px; font-weight: 700; }
+  .stat-tile { background: #f3efe2; padding: 12px 14px; }
+  .stat-tile .num { font-family: 'Playfair Display'; font-size: 36px; font-weight: 700; color: #b51d1d; line-height: 1; }
+  .stat-tile .label { font-size: 11px; color: #444; margin-top: 4px; letter-spacing: 1.5px; }
+  .stat-tile .sub { font-size: 9.5px; color: #777; margin-top: 6px; line-height: 1.5; }
+
+  .timeline-section { margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid #000; }
+  .sec-banner { background: #000; color: white; padding: 8px 14px; font-size: 14px; letter-spacing: 5px; font-weight: 700; display: flex; justify-content: space-between; }
+  .sec-banner .en { font-family: 'Playfair Display'; font-style: italic; font-size: 12px; letter-spacing: 2px; opacity: .7; }
+  .timeline-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-top: 14px; }
+  .tl-item { display: flex; flex-direction: column; }
+  .tl-no { font-family: 'Playfair Display'; font-size: 38px; font-weight: 700; color: #b51d1d; line-height: 1; }
+  .tl-time { font-size: 10px; letter-spacing: 2px; color: #666; margin-top: 4px; }
+  .tl-title { font-family: 'Noto Sans SC'; font-size: 15px; font-weight: 700; margin-top: 8px; line-height: 1.4; }
+  .tl-body { font-size: 10.5px; line-height: 1.7; margin-top: 6px; text-align: justify; }
+
+  .bottom-strip { margin-top: auto; display: grid; grid-template-columns: 2fr 1fr; gap: 22px; }
+  .photo-strip { }
+  .photo-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 10px; margin-top: 10px; }
+  .ph-item { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .ph-item .name { font-size: 10px; margin-top: 6px; font-weight: 700; }
+  .ph-item .tag { font-size: 9px; color: #777; margin-top: 2px; }
+
+  .day-stats { }
+  .ds-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .ds-tile { background: #000; color: white; padding: 10px 12px; }
+  .ds-tile .num { font-family: 'Playfair Display'; font-size: 22px; font-weight: 700; }
+  .ds-tile .label { font-size: 9.5px; letter-spacing: 2px; margin-top: 2px; opacity: .85; }
+
+  .page-foot { margin-top: 14px; padding-top: 8px; border-top: 1px solid #000; display: flex; justify-content: space-between; font-size: 10px; color: #555; letter-spacing: 2px; }
+  .page-foot .num { font-weight: 700; color: #b51d1d; }
+
+  /* Page 2 */
+  .p2-header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 10px; border-bottom: 2px solid #000; }
+  .p2-header .left { display: flex; align-items: baseline; gap: 14px; }
+  .p2-header h2 { font-family: 'Noto Sans SC'; font-size: 44px; font-weight: 900; letter-spacing: 4px; }
+  .p2-header .deck { font-size: 13px; color: #555; letter-spacing: 2px; font-style: italic; }
+  .p2-header .pgnum { font-family: 'Playfair Display'; font-size: 14px; }
+  .p2-header .pgnum b { color: #b51d1d; }
+
+  .mood-chart { margin-top: 16px; }
+  .chart-banner { background: #b51d1d; color: white; padding: 6px 12px; font-size: 13px; letter-spacing: 4px; font-weight: 700; }
+  .chart-wrap { padding: 18px 8px 8px; background: #f3efe2; margin-top: 0; position: relative; }
+  .bar-row { display: grid; grid-template-columns: repeat(12,1fr); gap: 6px; align-items: end; height: 180px; padding: 0 8px; }
+  .bar { background: linear-gradient(180deg,#b51d1d,#7a1414); position: relative; }
+  .bar.cold { background: linear-gradient(180deg,#4a6fa5,#2a4570); }
+  .bar-label { display: grid; grid-template-columns: repeat(12,1fr); gap: 6px; padding: 8px; font-size: 9.5px; color: #555; text-align: center; }
+  .bar-note { padding: 0 8px 10px; font-size: 10px; color: #666; line-height: 1.6; margin-top: 6px; }
+
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid #000; }
+  .panel h3 { font-family: 'Noto Sans SC'; font-size: 18px; font-weight: 900; border-bottom: 2px solid #000; padding-bottom: 6px; }
+  .panel .pbody { font-size: 11px; line-height: 1.8; margin-top: 10px; text-align: justify; }
+  .panel .pbody p { margin-bottom: 8px; }
+  .panel ul { margin-top: 8px; padding-left: 16px; font-size: 11px; line-height: 1.85; }
+  .panel ul li { margin-bottom: 4px; }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 14px; }
+  .topic { padding: 10px 12px; border: 1px solid #000; }
+  .topic .pct { font-family: 'Playfair Display'; font-size: 28px; color: #b51d1d; font-weight: 700; }
+  .topic .name { font-weight: 700; font-size: 12px; margin-top: 4px; }
+  .topic .desc { font-size: 10px; color: #555; margin-top: 4px; line-height: 1.5; }
+
+  .insight-section { margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid #000; }
+  .insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 12px; }
+  .insight-card { padding: 14px 16px; background: #f3efe2; }
+  .insight-card .no { font-family: 'Playfair Display'; font-size: 14px; color: #b51d1d; letter-spacing: 3px; font-weight: 700; }
+  .insight-card h4 { font-family: 'Noto Sans SC'; font-size: 15px; font-weight: 900; margin-top: 6px; }
+  .insight-card p { font-size: 11px; line-height: 1.75; margin-top: 8px; text-align: justify; }
+  .insight-card .quote { font-style: italic; color: #b51d1d; font-size: 11.5px; margin-top: 10px; border-left: 2px solid #b51d1d; padding-left: 10px; }
+
+  .lingo-section { margin-top: 18px; }
+  .lingo-banner { background: #b51d1d; color: white; padding: 6px 12px; font-size: 13px; letter-spacing: 4px; font-weight: 700; display: flex; justify-content: space-between; }
+  .lingo-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 12px; }
+  .lingo-item .term { font-family: 'Noto Sans SC'; font-size: 16px; font-weight: 900; }
+  .lingo-item .def { font-size: 10.5px; color: #555; margin-top: 4px; line-height: 1.6; }
+
+  .colophon { margin-top: auto; padding-top: 12px; border-top: 2px solid #000; }
+  .colophon-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; font-size: 10px; line-height: 1.7; color: #444; }
+  .colophon-grid h5 { font-family: 'Noto Sans SC'; font-size: 11px; font-weight: 700; color: #000; margin-bottom: 4px; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="page">
+  <div class="masthead-top">
+    <div class="masthead-grid">
+      <div class="mast-left">
+        <div class="mast-name">老友半月报</div>
+        <div class="mast-pinyin">LAOYOU · BANNIAN BAO</div>
+        <div class="mast-slogan">与一位老友的 180 天对话<br>由 AI 解读后还给你的关系档案</div>
+      </div>
+      <div class="mast-box">
+        <span class="big">VOL.01</span>
+        <div class="row"><span>2025.11.20</span><span>~2026.05.20</span></div>
+        <div class="row"><span>对话天数</span><span>148 天</span></div>
+        <div class="row"><span>消息总数</span><span>3,427 条</span></div>
+        <div class="row"><span>语音时长</span><span>11h 06m</span></div>
+        <div class="row"><span>表情包数</span><span>286 张</span></div>
+        <div class="row"><span>互相提及</span><span>1,184 次</span></div>
+        <div class="row"><span>今日 1/1 期</span><span>共 2 版</span></div>
+      </div>
+      <div class="mast-right">
+        <div class="kicker">HEADLINE · 头版头条</div>
+        <h1>你在这段关系里持续输出价值，<br>却很少表达自己的需求</h1>
+        <p class="opening">这是 AI 读完 3,427 条你和小川半年来的对话后给出的判断。它从你们每一次「在吗」、每一次深夜电话、每一次没人接的语音里，拼出了一个你自己未必看得清的你。这份报告不下结论，只把数据摆给你看：谁先开口、谁先停下、哪些话被你咽了回去、哪段时间你状态最差。看完之后怎么办，是你自己的事。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-row">
+    <div class="hero">
+      <div class="hero-eyebrow">HERO · 核心洞察</div>
+      <div class="hero-title">沟通模式：你是「情绪稳定器」，小川是「事件触发器」</div>
+      <div class="hero-deck">你回复速度比对方快 2.3 倍，但每次发起话题的成本，落在小川身上的次数更多。</div>
+      <div class="hero-meta">采样区间：2025-11-20 至 2026-05-20 · 共 148 天</div>
+      <div class="hero-cast">
+        <div class="chip"><div class="avatar lg a1">我</div><div><b>你</b><br><span style="font-size:9.5px;color:#777;">情绪稳定器</span></div></div>
+        <div class="chip"><div class="avatar lg a2">川</div><div><b>小川</b><br><span style="font-size:9.5px;color:#777;">事件触发器</span></div></div>
+      </div>
+      <div class="hero-body">
+        <p>统计上你比小川更"被动等待"。148 天里，小川主动发起对话 89 次，你主动发起 41 次，差不多是 2:1。但每次对话开始之后，你回复消息的平均间隔是 4 分 12 秒，小川是 9 分 37 秒。</p>
+        <p>这意味着你不是不在意，而是在等对方先开口。一旦开口，你会立刻接住。AI 称之为「高响应低发起」型沟通——这种模式常见于「不想麻烦对方」的人。</p>
+        <p>另一个数据更有意思：你的消息平均长度 38 字，小川 16 字。你在解释、铺垫、补充上下文。小川在抛短句、抛事件、抛情绪。这是两种完全不同的语言节奏。</p>
+        <p>你扮演的角色，更像是一个让对方安心倾倒情绪的容器。而你自己的情绪，几乎没有以同等密度被对方接住过。</p>
+      </div>
+      <div class="quotes-box">
+        <div class="quote">"我最近有点累，不过你说的那个事咱们继续聊。"<span class="src">— 你 · 2026-03-14 · 22:47</span></div>
+        <div class="quote">"行，我懂了，你先忙。" <span class="src">— 你 · 2026-04-02 · 09:13</span></div>
+        <div class="quote">"没事的，慢慢来，不急。" <span class="src">— 你 · 2026-05-09 · 23:55</span></div>
+      </div>
+      <div class="produced"><span class="label">PRODUCED</span> AI 在 3,427 条消息中识别出 412 次"自我压抑信号"，多数发生在凌晨 22:00-02:00。</div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-banner">今日数据 · KEY STATS</div>
+      <div class="stat-tile"><div class="num">2.3×</div><div class="label">你的回复速度 / 对方</div><div class="sub">你是更愿意"接住"的那一方</div></div>
+      <div class="stat-tile"><div class="num">38<span style="font-size:18px;">字</span></div><div class="label">你的平均消息长度</div><div class="sub">对方 16 字，你解释得多</div></div>
+      <div class="stat-tile"><div class="num">412</div><div class="label">自我压抑信号数</div><div class="sub">「没事」「我可以」「随你」</div></div>
+      <div class="stat-tile"><div class="num">7<span style="font-size:18px;">：</span>23</div><div class="label">最深夜对话发生时段</div><div class="sub">凌晨的话最值得被看见</div></div>
+    </div>
+  </div>
+
+  <div class="timeline-section">
+    <div class="sec-banner"><span>半年时间线 · TIMELINE</span><span class="en">SIX MONTHS IN THREE ACTS</span></div>
+    <div class="timeline-grid">
+      <div class="tl-item">
+        <div class="tl-no">01</div>
+        <div class="tl-time">2025.11 — 2025.12 · 蜜月期</div>
+        <div class="tl-title">每天 30+ 条，互相分享工作和生活</div>
+        <div class="tl-body">这是你们对话密度最高的两个月。日均消息 47 条，话题涉及职业选择、电影推荐、家庭近况。你主动发起的比例是后来三个月里最高的 38%。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-no">02</div>
+        <div class="tl-time">2026.01 — 2026.03 · 拐点期</div>
+        <div class="tl-title">小川换工作，你开始更多承担情绪</div>
+        <div class="tl-body">小川 1 月底换了新公司，对话主题从"互相分享"转向"小川倾诉 + 你回应"。你的「嗯嗯」「我懂」「没事的」三个词总共出现 287 次。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-no">03</div>
+        <div class="tl-time">2026.04 — 2026.05 · 默契沉默期</div>
+        <div class="tl-title">对话频次下降，但深度不减</div>
+        <div class="tl-body">日均消息回落到 12 条，但平均每条字数从 28 升到 51。你们开始能在不每天聊天的前提下，保持一种被理解的连续感。这是关系成熟的标志。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-strip">
+    <div class="photo-strip">
+      <div class="side-banner" style="background:#000;">高光时刻 · MOMENTS</div>
+      <div class="photo-grid">
+        <div class="ph-item"><div class="avatar lg a1">你</div><div class="name">11.27 凌晨</div><div class="tag">深夜长信</div></div>
+        <div class="ph-item"><div class="avatar lg a2">川</div><div class="name">01.31 中午</div><div class="tag">辞职决定</div></div>
+        <div class="ph-item"><div class="avatar lg a1">你</div><div class="name">02.14 晚</div><div class="tag">情人节问候</div></div>
+        <div class="ph-item"><div class="avatar lg a2">川</div><div class="name">03.08 晨</div><div class="tag">第一次哭</div></div>
+        <div class="ph-item"><div class="avatar lg a1">你</div><div class="name">04.22 午</div><div class="tag">提及自己累</div></div>
+        <div class="ph-item"><div class="avatar lg a2">川</div><div class="name">05.18 夜</div><div class="tag">道谢长语音</div></div>
+      </div>
+    </div>
+    <div class="day-stats">
+      <div class="side-banner">数字一览 · IN NUMBERS</div>
+      <div class="ds-grid">
+        <div class="ds-tile"><div class="num">148</div><div class="label">对话天数</div></div>
+        <div class="ds-tile"><div class="num">3,427</div><div class="label">消息总数</div></div>
+        <div class="ds-tile"><div class="num">11.1h</div><div class="label">语音通话</div></div>
+        <div class="ds-tile"><div class="num">68%</div><div class="label">你的响应率</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-foot">
+    <span>老友半年报 · LAOYOU BIANNUAL REVIEW</span>
+    <span>本期 共 2 版</span>
+    <span class="num">第 1 版 · 头版</span>
+  </div>
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="page">
+  <div class="p2-header">
+    <div class="left">
+      <h2>关系深读</h2>
+      <span class="deck">DEEP READ · 情绪曲线 / 话题分布 / 模式识别 / 行动建议</span>
+    </div>
+    <span class="pgnum">PAGE · <b>第 2 版</b></span>
+  </div>
+
+  <div class="mood-chart">
+    <div class="chart-banner">情绪曲线 · 每月你的状态指数（基于消息语义+回复速度+表情包频率综合打分）</div>
+    <div class="chart-wrap">
+      <div class="bar-row">
+        <div class="bar" style="height:62%;"></div>
+        <div class="bar" style="height:78%;"></div>
+        <div class="bar" style="height:71%;"></div>
+        <div class="bar cold" style="height:42%;"></div>
+        <div class="bar cold" style="height:35%;"></div>
+        <div class="bar cold" style="height:48%;"></div>
+        <div class="bar" style="height:55%;"></div>
+        <div class="bar" style="height:69%;"></div>
+        <div class="bar" style="height:74%;"></div>
+        <div class="bar" style="height:67%;"></div>
+        <div class="bar" style="height:72%;"></div>
+        <div class="bar" style="height:80%;"></div>
+      </div>
+      <div class="bar-label">
+        <span>2024.06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span>
+        <span>12</span><span>2025.01</span><span>02</span><span>03</span><span>04</span><span>05</span>
+      </div>
+      <p class="bar-note">蓝色 = 状态低谷期。AI 在 2024.09-11 三个月里检测到 188 次"低能量信号"——回复变慢、消息变短、表情包变少。同期对方的话题密度反而上升。</p>
+    </div>
+  </div>
+
+  <div class="twocol">
+    <div class="panel">
+      <h3>你在哪些话题上情绪起伏最大</h3>
+      <div class="topic-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="topic"><div class="pct">31%</div><div class="name">工作压力</div><div class="desc">主要发生在你这边，对方多次表达不知如何接</div></div>
+        <div class="topic"><div class="pct">24%</div><div class="name">家庭关系</div><div class="desc">提及妈妈时消息会变长，平均一条超过 80 字</div></div>
+        <div class="topic"><div class="pct">19%</div><div class="name">未来不确定</div><div class="desc">凌晨发起，平均 23:50，常以「算了」收尾</div></div>
+        <div class="topic"><div class="pct">14%</div><div class="name">回忆与共同朋友</div><div class="desc">最快乐的话题，连续对话超 40 分钟</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>谁在主导这段关系</h3>
+      <ul>
+        <li><b>发起话题：</b>小川 89 次（68%），你 41 次（32%）</li>
+        <li><b>结束对话：</b>你 76 次（57%），小川 57 次（43%）</li>
+        <li><b>语音通话发起：</b>小川 14 次，你 3 次</li>
+        <li><b>情绪倾诉：</b>小川 67%，你 22%，其他 11%</li>
+        <li><b>表达喜悦：</b>双方接近 50/50</li>
+        <li><b>表达需求：</b>小川 38 次明示，你 4 次（且都带"如果方便的话"）</li>
+        <li><b>道歉次数：</b>你 19 次，小川 6 次</li>
+      </ul>
+      <p style="margin-top:10px;font-size:11px;line-height:1.7;color:#444;">结论：你在主动结束对话和道歉上更频繁，在表达需求上更隐忍。这是一段你照顾对方更多的关系。</p>
+    </div>
+  </div>
+
+  <div class="insight-section">
+    <div class="sec-banner"><span>四条洞察 · INSIGHTS</span><span class="en">WHAT THE DATA SAYS ABOUT YOU</span></div>
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="no">INSIGHT · 01</div>
+        <h4>你在用"我没事"来管理对方的情绪</h4>
+        <p>半年里你说了 87 次"我没事"或近义表达，其中 71 次出现在对方刚倾诉完之后。这是一种典型的回避型自我披露——把对方的情绪稳住，把自己的留着。</p>
+        <div class="quote">"我真的没事，你别担心我，先把你那边的事处理好。" — 04.22</div>
+      </div>
+      <div class="insight-card">
+        <div class="no">INSIGHT · 02</div>
+        <h4>对方是少数能让你输出"长消息"的人</h4>
+        <p>对比你其他三个常联系的好友，你给小川发的消息平均长度高出 1.9 倍。这说明这段关系对你而言并不轻——你愿意花力气。</p>
+        <div class="quote">"我其实早就想跟你说这个事了，只是一直没找到合适的时机。" — 02.07</div>
+      </div>
+      <div class="insight-card">
+        <div class="no">INSIGHT · 03</div>
+        <h4>凌晨 23:00-02:00 是你的真实表达窗口</h4>
+        <p>白天你的消息平均 14 字，凌晨平均 62 字。如果有什么真心话想被听见，这段时间是关键。建议把重要对话留到深夜。</p>
+        <div class="quote">"白天好像总有什么挡着，晚上就好说了。" — 11.27 23:47</div>
+      </div>
+      <div class="insight-card">
+        <div class="no">INSIGHT · 04</div>
+        <h4>关系正在变得更松、更稳</h4>
+        <p>最近两个月对话频次下降，但单条质量提升。这通常是健康关系的转折——你们不再依赖密度，而是依赖默契。建议保持。</p>
+        <div class="quote">"很多事不用每天说，但你在我就安心。" — 05.16</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lingo-section">
+    <div class="lingo-banner"><span>你们的黑话 · INNER LANGUAGE</span><span style="font-family:'Playfair Display';font-style:italic;font-size:11px;letter-spacing:1px;">SIX WORDS ONLY THE TWO OF YOU UNDERSTAND</span></div>
+    <div class="lingo-grid">
+      <div class="lingo-item"><div class="term">"老地方"</div><div class="def">三里屯那家关了的咖啡馆，被提到 14 次。</div></div>
+      <div class="lingo-item"><div class="term">"我是 P 人"</div><div class="def">小川解释自己拖延的万能借口，43 次。</div></div>
+      <div class="lingo-item"><div class="term">"今天又是星期八"</div><div class="def">你们对忙到分不清日子的称呼，7 次。</div></div>
+      <div class="lingo-item"><div class="term">"那种感觉"</div><div class="def">高频共识词，省略不说也都懂，112 次。</div></div>
+      <div class="lingo-item"><div class="term">"养老计划"</div><div class="def">从 22 岁聊到现在的退休幻想，9 次。</div></div>
+      <div class="lingo-item"><div class="term">"再说吧"</div><div class="def">你的口头禅，让小川很无奈，68 次。</div></div>
+    </div>
+  </div>
+
+  <div class="colophon">
+    <div class="colophon-grid">
+      <div>
+        <h5>关于这份报告</h5>
+        由 Claude Code + group-daily Skill 生成。基于本地 vchat 解密你的微信数据库，3,427 条消息全部在本机处理，未上传任何聊天内容。
+      </div>
+      <div>
+        <h5>下一步建议</h5>
+        AI 给出三条非教条建议：1）把"没事"换成具体感受；2）尝试发起一次语音；3）在凌晨那段窗口说一次真心话。
+      </div>
+      <div>
+        <h5>署名 · 版本</h5>
+        老友半年报 · VOL.01 · 2026 春夏号<br>
+        制作：你 / 解读：AI / 数据：vchat<br>
+        本报告只给自己看，不外传。
+      </div>
+    </div>
+  </div>
+
+  <div class="page-foot">
+    <span>老友半年报 · LAOYOU BIANNUAL REVIEW</span>
+    <span>仅供本人查阅</span>
+    <span class="num">第 2 版 · 深读</span>
+  </div>
+</div>
+
+</body>
+</html>

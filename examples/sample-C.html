@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>老张大喜日 · 兄弟群特刊</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Ma+Shan+Zheng&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #c9bea5; padding: 30px 0; font-family: 'Noto Serif SC', 'Songti SC', serif; color: #1a1a1a; }
+  .page {
+    width: 1200px; height: 1697px; margin: 0 auto 30px;
+    background: #fdfaf2; padding: 28px 34px 24px;
+    display: flex; flex-direction: column;
+    box-shadow: 0 6px 32px rgba(0,0,0,.2);
+    position: relative;
+  }
+  .top-rule { border-top: 10px solid #a8181a; padding-top: 12px; }
+  .masthead { display: grid; grid-template-columns: 360px 220px 1fr; gap: 22px; padding-bottom: 14px; border-bottom: 2px solid #a8181a; }
+  .mast-name { font-family: 'Noto Serif SC'; font-weight: 900; font-size: 64px; color: #a8181a; line-height: .98; letter-spacing: -1px; }
+  .mast-name .sub { display: block; font-size: 22px; color: #a8181a; margin-top: 8px; letter-spacing: 4px; font-weight: 700; }
+  .mast-pinyin { font-family: 'Playfair Display'; font-size: 11px; letter-spacing: 5px; color: #555; margin-top: 8px; }
+  .mast-slogan { font-size: 11px; color: #444; margin-top: 14px; letter-spacing: 2px; line-height: 1.75; }
+
+  .mast-box { border: 1px solid #a8181a; padding: 10px 12px; font-size: 10.5px; line-height: 1.85; align-self: start; background: #fff5f5; }
+  .mast-box .big { font-family: 'Noto Serif SC'; font-size: 22px; font-weight: 900; color: #a8181a; display: block; text-align: center; margin: 4px 0; letter-spacing: 3px; }
+  .mast-box .row { display: flex; justify-content: space-between; color: #333; }
+  .mast-box .row b { color: #a8181a; }
+
+  .mast-right .kicker { font-size: 11px; letter-spacing: 6px; color: #a8181a; font-weight: 700; }
+  .mast-right h1 { font-family: 'Noto Sans SC'; font-size: 32px; font-weight: 900; line-height: 1.22; margin-top: 8px; }
+  .mast-right .opening { column-count: 3; column-gap: 16px; font-size: 10.5px; line-height: 1.8; margin-top: 12px; text-align: justify; }
+  .mast-right .opening::first-letter { font-size: 30px; color: #a8181a; font-weight: 900; float: left; line-height: 1; padding: 3px 6px 0 0; font-family: 'Ma Shan Zheng', cursive; }
+
+  .avatar { width: 32px; height: 32px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; color: white; font-family: 'Noto Sans SC'; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+  .avatar.lg { width: 50px; height: 50px; font-size: 20px; border-radius: 6px; }
+  .avatar.xl { width: 64px; height: 64px; font-size: 26px; border-radius: 8px; }
+  .a1 { background: linear-gradient(135deg,#a8181a,#7a1011); }
+  .a2 { background: linear-gradient(135deg,#d4a04a,#a07a2e); }
+  .a3 { background: linear-gradient(135deg,#3d6b8f,#1f4368); }
+  .a4 { background: linear-gradient(135deg,#5a8a5a,#386438); }
+  .a5 { background: linear-gradient(135deg,#7a6da7,#564a82); }
+  .a6 { background: linear-gradient(135deg,#c97064,#a04a3f); }
+  .a7 { background: linear-gradient(135deg,#3d8f8d,#226b69); }
+  .a8 { background: linear-gradient(135deg,#b85d8f,#8a3c66); }
+
+  .hero-row { display: grid; grid-template-columns: 2fr 1fr; gap: 22px; margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid #a8181a; }
+  .hero { display: flex; flex-direction: column; }
+  .hero-eyebrow { font-size: 10px; letter-spacing: 5px; color: #a8181a; font-weight: 700; }
+  .hero-title { font-family: 'Noto Sans SC'; font-size: 30px; font-weight: 900; line-height: 1.3; margin-top: 8px; }
+  .hero-deck { font-style: italic; font-size: 16px; color: #666; margin-top: 6px; line-height: 1.5; }
+  .hero-meta { font-size: 10px; color: #666; margin-top: 10px; letter-spacing: 1.5px; }
+  .hero-cast { display: flex; gap: 14px; margin-top: 12px; flex-wrap: wrap; }
+  .chip { display: flex; align-items: center; gap: 8px; font-size: 11px; }
+  .hero-body { column-count: 3; column-gap: 16px; font-size: 11px; line-height: 1.8; text-align: justify; margin-top: 14px; }
+  .hero-body p { margin-bottom: 8px; }
+  .hero-body p::first-letter { font-size: 22px; color: #a8181a; font-weight: 900; float: left; line-height: 1; padding: 2px 5px 0 0; }
+  .quotes-box { flex: 1; border-left: 3px solid #a8181a; padding: 8px 12px; margin-top: 14px; display: flex; flex-direction: column; justify-content: space-around; gap: 10px; }
+  .quote { font-size: 11.5px; line-height: 1.6; font-style: italic; }
+  .quote .src { display: block; font-style: normal; font-size: 10px; color: #888; letter-spacing: 1px; margin-top: 3px; }
+  .produced { border-top: 2px solid #a8181a; border-bottom: 2px solid #a8181a; padding: 8px 0; margin-top: 14px; font-size: 10.5px; line-height: 1.7; }
+  .produced .label { display: inline-block; background: #a8181a; color: white; padding: 2px 8px; font-size: 9.5px; letter-spacing: 3px; margin-right: 8px; }
+
+  .side-card { display: flex; flex-direction: column; gap: 10px; }
+  .side-banner { background: #a8181a; color: white; padding: 6px 10px; font-size: 13px; letter-spacing: 3px; font-weight: 700; }
+  .couple-card { background: #fff5f5; padding: 14px; border: 1px solid #e7c9c9; }
+  .couple-card .row { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+  .couple-card .row .name { font-family: 'Noto Sans SC'; font-size: 14px; font-weight: 900; }
+  .couple-card .row .desc { font-size: 10px; color: #666; line-height: 1.5; }
+  .couple-card .between { text-align: center; font-family: 'Ma Shan Zheng'; font-size: 32px; color: #a8181a; padding: 8px 0; }
+  .ts-tile { background: #fdfaf2; border: 1px solid #d6bfa3; padding: 10px 12px; }
+  .ts-tile .num { font-family: 'Noto Serif SC'; font-size: 26px; font-weight: 900; color: #a8181a; }
+  .ts-tile .label { font-size: 10px; color: #444; margin-top: 4px; letter-spacing: 2px; }
+
+  .sec-banner { background: #a8181a; color: white; padding: 8px 14px; font-size: 14px; letter-spacing: 5px; font-weight: 700; display: flex; justify-content: space-between; }
+  .sec-banner .en { font-family: 'Playfair Display'; font-style: italic; font-size: 12px; letter-spacing: 2px; opacity: .85; }
+
+  .timeline-section { margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid #a8181a; }
+  .timeline-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 14px; }
+  .tl-item { position: relative; padding-left: 0; }
+  .tl-no { font-family: 'Noto Serif SC'; font-size: 38px; font-weight: 900; color: #a8181a; line-height: 1; }
+  .tl-time { font-size: 11px; letter-spacing: 2px; color: #666; margin-top: 4px; font-weight: 700; }
+  .tl-title { font-family: 'Noto Sans SC'; font-size: 16px; font-weight: 900; margin-top: 8px; line-height: 1.35; }
+  .tl-body { font-size: 11px; line-height: 1.75; margin-top: 6px; text-align: justify; color: #333; }
+  .tl-cast { display: flex; gap: 6px; margin-top: 8px; }
+
+  .bottom-strip { margin-top: auto; display: grid; grid-template-columns: 2fr 1fr; gap: 22px; }
+  .photo-strip .ph-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 10px; margin-top: 10px; }
+  .ph-item { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .ph-item .name { font-size: 10.5px; margin-top: 6px; font-weight: 700; }
+  .ph-item .tag { font-size: 9px; color: #a8181a; margin-top: 2px; letter-spacing: 1px; }
+
+  .stats-side .ds-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .ds-tile { background: #a8181a; color: white; padding: 10px 12px; }
+  .ds-tile .num { font-family: 'Noto Serif SC'; font-size: 22px; font-weight: 900; }
+  .ds-tile .label { font-size: 9.5px; letter-spacing: 2px; margin-top: 2px; opacity: .9; }
+
+  .page-foot { margin-top: 14px; padding-top: 8px; border-top: 1px solid #a8181a; display: flex; justify-content: space-between; font-size: 10.5px; color: #555; letter-spacing: 2px; }
+  .page-foot .num { font-weight: 700; color: #a8181a; }
+  .page-foot .center { font-family: 'Ma Shan Zheng'; color: #a8181a; font-size: 14px; letter-spacing: 3px; }
+
+  /* Page 2 */
+  .p2-header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 10px; border-bottom: 2px solid #a8181a; }
+  .p2-header h2 { font-family: 'Noto Sans SC'; font-size: 46px; font-weight: 900; letter-spacing: 6px; color: #a8181a; }
+  .p2-header .deck { font-size: 13px; color: #555; letter-spacing: 2px; font-style: italic; margin-left: 14px; }
+  .p2-header .pgnum { font-family: 'Playfair Display'; font-size: 14px; }
+  .p2-header .pgnum b { color: #a8181a; }
+
+  .blessings-section { margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid #a8181a; }
+  .blessings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+  .bless-card { padding: 14px 16px; background: #fff5f5; border-left: 4px solid #a8181a; }
+  .bless-card .person { display: flex; align-items: center; gap: 10px; }
+  .bless-card .person .name { font-family: 'Noto Sans SC'; font-size: 14px; font-weight: 900; }
+  .bless-card .person .role { font-size: 10px; color: #666; }
+  .bless-card .msg { font-size: 11px; line-height: 1.75; margin-top: 10px; text-align: justify; }
+  .bless-card .time { font-size: 9.5px; color: #888; margin-top: 8px; letter-spacing: 1px; }
+
+  .moments-section { margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid #a8181a; }
+  .moments-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 12px; }
+  .moment-card { background: #fdfaf2; border: 1px solid #d6bfa3; padding: 12px; }
+  .moment-card .time { font-family: 'Playfair Display'; font-size: 14px; font-weight: 700; color: #a8181a; letter-spacing: 1px; }
+  .moment-card h4 { font-family: 'Noto Sans SC'; font-size: 13px; font-weight: 900; margin-top: 6px; line-height: 1.4; }
+  .moment-card p { font-size: 10px; line-height: 1.65; margin-top: 6px; color: #333; }
+
+  .toasts-section { margin-top: 18px; }
+  .toasts-banner { background: #a8181a; color: white; padding: 8px 14px; font-size: 14px; letter-spacing: 5px; font-weight: 700; display: flex; justify-content: space-between; }
+  .toasts-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 12px; }
+  .toast-item { padding: 12px 14px; border: 1px dashed #a8181a; background: #fff5f5; }
+  .toast-item .icon { font-family: 'Ma Shan Zheng'; font-size: 32px; color: #a8181a; line-height: 1; }
+  .toast-item .text { font-size: 11px; line-height: 1.75; margin-top: 6px; font-style: italic; }
+  .toast-item .by { font-size: 9.5px; color: #888; margin-top: 6px; letter-spacing: 1px; }
+
+  .colophon { margin-top: auto; padding-top: 12px; border-top: 2px solid #a8181a; }
+  .colophon-banner { background: #a8181a; color: white; padding: 8px 14px; font-size: 13px; letter-spacing: 4px; font-weight: 700; text-align: center; font-family: 'Ma Shan Zheng'; font-size: 20px; letter-spacing: 8px; }
+  .colophon-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; font-size: 10px; line-height: 1.75; color: #444; margin-top: 12px; }
+  .colophon-grid h5 { font-family: 'Noto Sans SC'; font-size: 11px; font-weight: 700; color: #a8181a; margin-bottom: 4px; letter-spacing: 2px; }
+
+  .corner-deco {
+    position: absolute; font-family: 'Ma Shan Zheng'; color: #a8181a;
+    font-size: 80px; opacity: 0.08; pointer-events: none;
+  }
+  .corner-deco.tl { top: 30px; left: 40px; }
+  .corner-deco.br { bottom: 60px; right: 40px; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="page">
+  <div class="corner-deco tl">囍</div>
+  <div class="corner-deco br">囍</div>
+  <div class="top-rule">
+    <div class="masthead">
+      <div>
+        <div class="mast-name">兄弟群特刊<span class="sub">老张大喜日</span></div>
+        <div class="mast-pinyin">XIONGDI · SPECIAL EDITION · WEDDING DAY</div>
+        <div class="mast-slogan">大学六人寝兄弟群 · 第 4287 天<br>记一场我们等了 12 年的婚礼</div>
+      </div>
+      <div class="mast-box">
+        <span class="big">壹版头条</span>
+        <div class="row"><span>日期</span><b>2026.05.18</b></div>
+        <div class="row"><span>群龄</span><b>11 年 8 个月</b></div>
+        <div class="row"><span>消息总数</span><b>1,847 条</b></div>
+        <div class="row"><span>语音通话</span><b>3 次</b></div>
+        <div class="row"><span>表情包</span><b>178 张</b></div>
+        <div class="row"><span>红包总额</span><b>¥ 5,201.18</b></div>
+        <div class="row"><span>本期</span><b>共 2 版</b></div>
+      </div>
+      <div class="mast-right">
+        <div class="kicker">头版头条 · HEADLINE</div>
+        <h1>老张今天结婚了<br>我们六个憋了一整天的话，凌晨终于忍不住</h1>
+        <p class="opening">六个人，十二年，一个群。从大学寝室凑齐到今天，4287 天里我们经历了考研、失恋、离职、北漂、结婚生子。今天，最后一个单身的老张，终于把他追了五年的小雨娶回家。婚礼现场五人到齐，缺席的老李在新疆出差，但全程视频接入。我们这群人这辈子大概不会再凑齐六个的婚礼了。所以，今天值得有一份特刊。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-row">
+    <div class="hero">
+      <div class="hero-eyebrow">头版头条 · 今天发生了什么</div>
+      <div class="hero-title">从早 7 点接亲到凌晨 3 点散场，整整 20 小时我们没停下过</div>
+      <div class="hero-deck">老张说他这辈子最对不起的就是我们没让他做伴郎，但他最感谢的也是我们这个群。</div>
+      <div class="hero-meta">2026.05.18 · 北京 · 老张小雨大喜日 · 寝室六人五在场</div>
+      <div class="hero-cast">
+        <div class="chip"><div class="avatar xl a1">张</div><div><b>老张</b><br><span style="font-size:9.5px;color:#888;">今日新郎</span></div></div>
+        <div class="chip"><div class="avatar xl a2">雨</div><div><b>小雨</b><br><span style="font-size:9.5px;color:#888;">今日新娘</span></div></div>
+        <div class="chip"><div class="avatar xl a3">陈</div><div><b>陈哥</b><br><span style="font-size:9.5px;color:#888;">伴郎团</span></div></div>
+        <div class="chip"><div class="avatar xl a4">王</div><div><b>老王</b><br><span style="font-size:9.5px;color:#888;">证婚人</span></div></div>
+      </div>
+      <div class="hero-body">
+        <p>早上六点，陈哥的语音第一个炸出来：「都起来了没？我已经在去老张家路上了。」群里瞬间从死寂变成 5 个不同时间叫醒服务的声音。</p>
+        <p>七点接亲。老张被小雨那边的姐妹团堵了三轮才进门。我们五个穿着同款灰色西装站门口拍照，照片瞬间被各家媳妇发到了各自的家庭群。</p>
+        <p>中午宴会。老王作为证婚人上台，本来准备的稿子读到一半哽咽——后半段是他临场发挥的，全场鼓掌。新郎新娘交换戒指时，我们这桌六个大男人哭了三个。</p>
+        <p>晚上闹洞房环节没怎么玩，老张说太累了。我们就退回到酒店大堂吧台，五个人加一个视频里的老李，聊到了凌晨三点。十二年的事一晚上倒不完，倒着倒着就笑着哭了。</p>
+      </div>
+      <div class="quotes-box">
+        <div class="quote">"老张，我们认识 12 年了。你今天娶到小雨，我们这群人就齐活了。"<span class="src">— 老王证婚词 · 12:47</span></div>
+        <div class="quote">"小雨真好，谢谢你愿意嫁给我们这个永远长不大的兄弟。"<span class="src">— 陈哥 · 婚宴敬酒 · 13:32</span></div>
+        <div class="quote">"我在新疆，但我心一直在北京你们这桌。"<span class="src">— 老李 · 视频接入 · 全天</span></div>
+      </div>
+      <div class="produced"><span class="label">今日产出</span> 6 人合影 23 张 · 婚礼现场视频 4 段 · 群友合奏《友谊地久天长》一首 · 凌晨长信 11 封</div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-banner">今日主角 · LEADING ROLES</div>
+      <div class="couple-card">
+        <div class="row"><div class="avatar lg a1">张</div><div><div class="name">老张 (张志远)</div><div class="desc">认识 12 年 · 寝室长 · 工程师 · 永远迟到三分钟</div></div></div>
+        <div class="between">囍</div>
+        <div class="row"><div class="avatar lg a2">雨</div><div><div class="name">小雨 (林小雨)</div><div class="desc">认识 5 年 · 设计师 · 接受了我们五个吵闹兄弟的"嫂子"</div></div></div>
+      </div>
+      <div class="side-banner">今日数字 · IN NUMBERS</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="ts-tile"><div class="num">4287</div><div class="label">群龄 · 天</div></div>
+        <div class="ts-tile"><div class="num">20h</div><div class="label">陪伴时长</div></div>
+        <div class="ts-tile"><div class="num">5/6</div><div class="label">到场兄弟</div></div>
+        <div class="ts-tile"><div class="num">3</div><div class="label">现场流泪</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline-section">
+    <div class="sec-banner"><span>今日时间线 · TIMELINE OF THE DAY</span><span class="en">SIX MOMENTS WE WILL NEVER FORGET</span></div>
+    <div class="timeline-grid">
+      <div class="tl-item">
+        <div class="tl-no">壹</div>
+        <div class="tl-time">06:48 · 接亲集结</div>
+        <div class="tl-title">陈哥的早安语音把群从死寂炸醒</div>
+        <div class="tl-body">陈哥住得离老张家最近，6:48 第一个发语音。五分钟内五个人全部秒回。这一天的群活跃度比过去整个月加起来还高。</div>
+        <div class="tl-cast"><div class="avatar a3">陈</div><div class="avatar a4">王</div><div class="avatar a5">东</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-no">贰</div>
+        <div class="tl-time">07:30 · 接亲门前</div>
+        <div class="tl-title">姐妹团三关挡门，老张被难住整整 40 分钟</div>
+        <div class="tl-body">第一关唱歌，第二关俯卧撑，第三关是回答"小雨小学班主任叫什么"。老张前两关靠我们救场，最后一关意外答对。</div>
+        <div class="tl-cast"><div class="avatar a1">张</div><div class="avatar a3">陈</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-no">叁</div>
+        <div class="tl-time">12:47 · 证婚时刻</div>
+        <div class="tl-title">老王哽咽，全场跟着安静</div>
+        <div class="tl-body">老王本来准备了 3 分钟讲稿，讲到第一段就开始抖。后面 5 分钟全部即兴。最后一句"老张今天娶到小雨，我们这群人就齐活了"，全场掌声两分钟。</div>
+        <div class="tl-cast"><div class="avatar a4">王</div><div class="avatar a1">张</div><div class="avatar a2">雨</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-no">肆</div>
+        <div class="tl-time">15:20 · 新疆视频</div>
+        <div class="tl-title">老李从新疆接入，全场跟摄像头喊"新郎新娘好"</div>
+        <div class="tl-body">老李在新疆出差走不开，全程视频接入。婚宴最后一桌敬酒环节，老张特意端着酒走到屏幕前敬了一杯。"老李你必须给我把这杯干了。"</div>
+        <div class="tl-cast"><div class="avatar a6">李</div><div class="avatar a1">张</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-no">伍</div>
+        <div class="tl-time">22:14 · 大堂吧聚</div>
+        <div class="tl-title">送走宾客后，我们五个在酒店大堂坐了下来</div>
+        <div class="tl-body">本来说聊一小时就回，结果聊到三点。十二年的事一件一件被翻出来。老张说他今天最舍不得的不是单身，是大学那个六人寝。</div>
+        <div class="tl-cast"><div class="avatar a1">张</div><div class="avatar a3">陈</div><div class="avatar a4">王</div><div class="avatar a5">东</div><div class="avatar a7">峰</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-no">陆</div>
+        <div class="tl-time">02:53 · 群里长信</div>
+        <div class="tl-title">回到房间，每个人都在群里发了一封长信</div>
+        <div class="tl-body">谁也没说要写。但六个人都不约而同地在 2 点之后陆续发了 200 字以上的长消息。这是 4287 天群龄里最有重量的一段对话。</div>
+        <div class="tl-cast"><div class="avatar a1">张</div><div class="avatar a3">陈</div><div class="avatar a4">王</div><div class="avatar a5">东</div><div class="avatar a6">李</div><div class="avatar a7">峰</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-strip">
+    <div class="photo-strip">
+      <div class="side-banner" style="background:#000;">六人合影 · BROTHERHOOD OF SIX</div>
+      <div class="ph-grid">
+        <div class="ph-item"><div class="avatar xl a1">张</div><div class="name">老张</div><div class="tag">今日新郎</div></div>
+        <div class="ph-item"><div class="avatar xl a3">陈</div><div class="name">陈哥</div><div class="tag">伴郎团长</div></div>
+        <div class="ph-item"><div class="avatar xl a4">王</div><div class="name">老王</div><div class="tag">证婚人</div></div>
+        <div class="ph-item"><div class="avatar xl a5">东</div><div class="name">小东</div><div class="tag">摄影师</div></div>
+        <div class="ph-item"><div class="avatar xl a7">峰</div><div class="name">峰子</div><div class="tag">气氛组</div></div>
+        <div class="ph-item"><div class="avatar xl a6">李</div><div class="name">老李</div><div class="tag">远程接入</div></div>
+      </div>
+    </div>
+    <div class="stats-side">
+      <div class="side-banner">数字一览</div>
+      <div class="ds-grid">
+        <div class="ds-tile"><div class="num">1,847</div><div class="label">今日消息</div></div>
+        <div class="ds-tile"><div class="num">¥5,201</div><div class="label">兄弟红包</div></div>
+        <div class="ds-tile"><div class="num">14h</div><div class="label">同框时间</div></div>
+        <div class="ds-tile"><div class="num">12yr</div><div class="label">兄弟年限</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-foot">
+    <span>兄弟群特刊 · 老张大喜日</span>
+    <span class="center">壹版 · 头版</span>
+    <span class="num">2026.05.18</span>
+  </div>
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="page">
+  <div class="corner-deco tl">福</div>
+  <div class="corner-deco br">寿</div>
+
+  <div class="p2-header">
+    <div style="display:flex;align-items:baseline;">
+      <h2>兄弟来信</h2>
+      <span class="deck">凌晨 2 点之后六个人陆续在群里写下的话</span>
+    </div>
+    <span class="pgnum">PAGE · <b>第 2 版</b></span>
+  </div>
+
+  <div class="blessings-section">
+    <div class="sec-banner"><span>来自兄弟的长信 · LETTERS FROM THE BROTHERS</span><span class="en">WRITTEN AFTER MIDNIGHT</span></div>
+    <div class="blessings-grid">
+      <div class="bless-card">
+        <div class="person"><div class="avatar lg a3">陈</div><div><div class="name">陈哥的话</div><div class="role">伴郎团长 · 寝室二号铺</div></div></div>
+        <p class="msg">老张，今天看你站在台上戴戒指的时候，我想起 2014 年那个晚上，你跑回寝室对我们说"我喜欢上一个女孩"，结果那个女孩根本不认识你。十二年了，你终于把"我喜欢的女孩"换成"我老婆"。我替过去那个站在女生宿舍楼下数到第 37 次的你感到骄傲。</p>
+        <div class="time">2026-05-19 · 02:17</div>
+      </div>
+      <div class="bless-card">
+        <div class="person"><div class="avatar lg a4">王</div><div><div class="name">老王的话</div><div class="role">证婚人 · 寝室长</div></div></div>
+        <p class="msg">今天证婚词我没读完。我准备的最后一段是这样：「老张，从今天起，你不再属于我们这个寝室，你属于小雨。但我们这个群永远属于你。」你今天是新郎，从明天起你是丈夫。希望你做丈夫比做我们兄弟做得更好。</p>
+        <div class="time">2026-05-19 · 02:34</div>
+      </div>
+      <div class="bless-card">
+        <div class="person"><div class="avatar lg a5">东</div><div><div class="name">小东的话</div><div class="role">今日摄影 · 寝室四号铺</div></div></div>
+        <p class="msg">我今天拍了 432 张照片。最喜欢的一张是你和小雨进场的时候，你回头看了我们桌一眼，眼里有点湿。那个眼神我看了很久。哥们儿，你做到了。你把那个 21 岁不敢和女生说话的自己，养成了今天的样子。</p>
+        <div class="time">2026-05-19 · 02:48</div>
+      </div>
+      <div class="bless-card">
+        <div class="person"><div class="avatar lg a7">峰</div><div><div class="name">峰子的话</div><div class="role">气氛组 · 寝室六号铺</div></div></div>
+        <p class="msg">今天我在你婚礼上喝多了。但有件事我清醒——你结婚之后，咱们这群里发消息的频率会下降。这是正常的，我没意见。我只想说一句：哪天你想喝酒了，我永远在。一个电话的距离。</p>
+        <div class="time">2026-05-19 · 03:02</div>
+      </div>
+      <div class="bless-card">
+        <div class="person"><div class="avatar lg a6">李</div><div><div class="name">老李的话</div><div class="role">远程接入 · 寝室三号铺</div></div></div>
+        <p class="msg">老张，对不起，今天没能到场。新疆这边的项目走不开，我哭了好几次。但我视频里看完了你整场婚礼。你和小雨牵手出场的时候，我把屏幕对着窗户外的戈壁滩说了一句「你们好好的」。等我回去，咱们补一桌。</p>
+        <div class="time">2026-05-19 · 03:11</div>
+      </div>
+      <div class="bless-card">
+        <div class="person"><div class="avatar lg a1">张</div><div><div class="name">老张的话</div><div class="role">今日新郎</div></div></div>
+        <p class="msg">兄弟们。我今天看到你们五个穿着同款西装站门口的时候，差点没扛住。十二年了。你们见过我最狼狈的时候，也见过我最幸福的时候。小雨说她嫁的不只是我，是我背后这个群。这话她跟我说过三次了。今天我把它写下来。我爱你们。</p>
+        <div class="time">2026-05-19 · 03:24</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="moments-section">
+    <div class="sec-banner" style="background:#000;"><span>今日高光瞬间 · MOMENTS</span><span class="en">EIGHT FRAMES TO REMEMBER</span></div>
+    <div class="moments-grid">
+      <div class="moment-card">
+        <div class="time">07:32</div>
+        <h4>接亲门前的同款西装合照</h4>
+        <p>五人穿同款灰色西装站门口，老张被堵在门外。这张照片瞬间被五个家庭群转发。</p>
+      </div>
+      <div class="moment-card">
+        <div class="time">12:49</div>
+        <h4>老王证婚词哽咽两分钟</h4>
+        <p>讲到"我们这群人就齐活了"时停顿。全场鼓掌，新娘抹眼泪。</p>
+      </div>
+      <div class="moment-card">
+        <div class="time">15:23</div>
+        <h4>给屏幕里的老李敬酒</h4>
+        <p>老张端着酒杯走到视频屏幕前。新疆那边老李也举起一杯泡腾片饮料。</p>
+      </div>
+      <div class="moment-card">
+        <div class="time">19:48</div>
+        <h4>新娘父亲交手仪式</h4>
+        <p>小雨爸爸把小雨的手交到老张手里，说了一句「以后她交给你了」。</p>
+      </div>
+      <div class="moment-card">
+        <div class="time">21:15</div>
+        <h4>送走宾客后的合奏</h4>
+        <p>峰子带头哼《友谊地久天长》，结果六个人（包括视频里的老李）一起跟着唱完。</p>
+      </div>
+      <div class="moment-card">
+        <div class="time">23:47</div>
+        <h4>大堂吧的第一杯酒</h4>
+        <p>陈哥举杯说"敬十二年"。没人说话，所有人一口干完。</p>
+      </div>
+      <div class="moment-card">
+        <div class="time">01:32</div>
+        <h4>翻出大学的合影</h4>
+        <p>小东从手机相册深处翻出 2013 年的寝室合影。我们对着照片认了很久谁是谁。</p>
+      </div>
+      <div class="moment-card">
+        <div class="time">03:24</div>
+        <h4>老张的群里长信</h4>
+        <p>新郎本人在凌晨发完长信。然后再没人回复，但所有人都在线读。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts-section">
+    <div class="toasts-banner"><span>嫂子小雨给我们的话 · A WORD FROM XIAOYU</span><span style="font-family:'Playfair Display';font-style:italic;font-size:11px;">SHE WROTE THREE LINES TO US</span></div>
+    <div class="toasts-grid">
+      <div class="toast-item">
+        <div class="icon">壹</div>
+        <div class="text">"谢谢你们五个，把老张养成了一个我愿意嫁的人。"</div>
+        <div class="by">小雨 · 婚宴间隙跟陈哥说</div>
+      </div>
+      <div class="toast-item">
+        <div class="icon">贰</div>
+        <div class="text">"以后这个群我不进，但你们随时可以拉老张走，去喝酒、去打球、去消失一晚上，我都不管。"</div>
+        <div class="by">小雨 · 凌晨告别时说</div>
+      </div>
+      <div class="toast-item">
+        <div class="icon">叁</div>
+        <div class="text">"我们以后会有孩子。如果是男孩，名字里带个「友」字。这个是认真的。"</div>
+        <div class="by">小雨 · 接老张话时说</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="colophon">
+    <div class="colophon-banner">百年好合 · 兄弟长存</div>
+    <div class="colophon-grid">
+      <div>
+        <h5>关于这份特刊</h5>
+        由 group-daily-newspaper Skill 生成。从今日 1,847 条聊天、432 张照片、3 段视频中筛选编辑而成。用时 18 分钟。已打印一份装订塞进新人相册。
+      </div>
+      <div>
+        <h5>下次寝室聚会</h5>
+        2026 · 中秋。陈哥承办，地点北京。希望那天老李能从新疆飞回来，让六个人第一次以"已婚组"的身份齐聚。
+      </div>
+      <div>
+        <h5>署名 · 出处</h5>
+        兄弟群特刊 · 老张大喜日<br>
+        策划：陈哥 · 老王 · 小东 · 峰子<br>
+        摄影：小东（432 张）<br>
+        本特刊只印一份，给老张和小雨。
+      </div>
+    </div>
+  </div>
+
+  <div class="page-foot">
+    <span>兄弟群特刊 · 老张大喜日</span>
+    <span class="center">贰版 · 来信</span>
+    <span class="num">2026.05.18</span>
+  </div>
+</div>
+
+</body>
+</html>

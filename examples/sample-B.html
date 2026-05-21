@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>AI 产品研究群 · 五月周报</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d4c5; padding: 30px 0; font-family: 'Noto Serif SC', 'Songti SC', serif; color: #111; }
+  .page {
+    width: 1200px; height: 1697px; margin: 0 auto 30px;
+    background: #fdfcf8; padding: 28px 34px 24px;
+    display: flex; flex-direction: column;
+    box-shadow: 0 6px 32px rgba(0,0,0,.18);
+  }
+  .top-rule { border-top: 8px solid #000; padding-top: 14px; }
+  .masthead { display: grid; grid-template-columns: 350px 220px 1fr; gap: 22px; padding-bottom: 14px; border-bottom: 2px solid #000; }
+  .mast-name { font-family: 'Noto Serif SC'; font-weight: 900; font-size: 70px; color: #1a3a5c; line-height: .95; letter-spacing: -2px; }
+  .mast-pinyin { font-family: 'Playfair Display'; font-size: 12px; letter-spacing: 5px; color: #555; margin-top: 8px; }
+  .mast-slogan { font-size: 11px; color: #444; margin-top: 16px; letter-spacing: 2px; line-height: 1.7; }
+
+  .mast-box { border: 1px solid #000; padding: 10px 12px; font-size: 10.5px; line-height: 1.85; align-self: start; }
+  .mast-box .big { font-family: 'Playfair Display'; font-size: 24px; font-weight: 700; letter-spacing: 2px; display: block; text-align: center; margin: 4px 0; }
+  .mast-box .row { display: flex; justify-content: space-between; }
+
+  .mast-right .kicker { font-size: 11px; letter-spacing: 6px; color: #1a3a5c; font-weight: 700; }
+  .mast-right h1 { font-family: 'Noto Sans SC'; font-size: 30px; font-weight: 900; line-height: 1.25; margin-top: 8px; }
+  .mast-right .opening { column-count: 3; column-gap: 16px; font-size: 10.5px; line-height: 1.8; margin-top: 12px; text-align: justify; }
+  .mast-right .opening::first-letter { font-size: 28px; color: #1a3a5c; font-weight: 900; float: left; line-height: 1; padding: 3px 6px 0 0; }
+
+  .avatar { width: 32px; height: 32px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; color: white; font-family: 'Noto Sans SC'; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+  .avatar.lg { width: 48px; height: 48px; font-size: 19px; border-radius: 6px; }
+  .a1 { background: linear-gradient(135deg,#1a3a5c,#0f2440); }
+  .a2 { background: linear-gradient(135deg,#3d8f8d,#226b69); }
+  .a3 { background: linear-gradient(135deg,#b8924e,#8a6a30); }
+  .a4 { background: linear-gradient(135deg,#7a6da7,#564a82); }
+  .a5 { background: linear-gradient(135deg,#c97064,#a04a3f); }
+  .a6 { background: linear-gradient(135deg,#6b8e6b,#4f6f4f); }
+  .a7 { background: linear-gradient(135deg,#d1854f,#a55f2d); }
+  .a8 { background: linear-gradient(135deg,#9a3d5a,#6f2640); }
+
+  .hero-row { display: grid; grid-template-columns: 2fr 1fr; gap: 22px; margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid #000; }
+  .hero { display: flex; flex-direction: column; }
+  .hero-eyebrow { font-size: 10px; letter-spacing: 5px; color: #1a3a5c; font-weight: 700; }
+  .hero-title { font-family: 'Noto Sans SC'; font-size: 28px; font-weight: 900; line-height: 1.3; margin-top: 8px; }
+  .hero-deck { font-style: italic; font-size: 15px; color: #555; margin-top: 6px; line-height: 1.5; }
+  .hero-meta { font-size: 10px; color: #666; margin-top: 10px; letter-spacing: 1.5px; }
+  .hero-cast { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .chip { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+  .hero-body { column-count: 3; column-gap: 16px; font-size: 11px; line-height: 1.75; text-align: justify; margin-top: 14px; }
+  .hero-body p { margin-bottom: 8px; }
+  .hero-body p::first-letter { font-size: 22px; color: #1a3a5c; font-weight: 900; float: left; line-height: 1; padding: 2px 5px 0 0; }
+  .quotes-box { flex: 1; border-left: 3px solid #1a3a5c; padding: 8px 12px; margin-top: 14px; display: flex; flex-direction: column; justify-content: space-around; gap: 8px; }
+  .quote { font-size: 11.5px; line-height: 1.6; font-style: italic; }
+  .quote .src { display: block; font-style: normal; font-size: 10px; color: #888; letter-spacing: 1px; margin-top: 3px; }
+  .produced { border-top: 2px solid #1a3a5c; border-bottom: 2px solid #1a3a5c; padding: 8px 0; margin-top: 14px; font-size: 10.5px; }
+  .produced .label { display: inline-block; background: #1a3a5c; color: white; padding: 2px 8px; font-size: 9.5px; letter-spacing: 3px; margin-right: 8px; }
+
+  .side-card { display: flex; flex-direction: column; gap: 12px; }
+  .side-banner { background: #1a3a5c; color: white; padding: 6px 10px; font-size: 13px; letter-spacing: 3px; font-weight: 700; }
+  .featured { padding: 12px 14px; background: #eef2f7; border-left: 3px solid #1a3a5c; }
+  .featured .label { font-size: 9.5px; color: #1a3a5c; letter-spacing: 3px; font-weight: 700; }
+  .featured h4 { font-family: 'Noto Sans SC'; font-size: 14px; font-weight: 900; margin-top: 4px; line-height: 1.4; }
+  .featured p { font-size: 10.5px; line-height: 1.65; color: #333; margin-top: 6px; }
+  .featured .by { font-size: 9.5px; color: #777; margin-top: 6px; letter-spacing: 1px; }
+
+  .sec-banner { background: #000; color: white; padding: 8px 14px; font-size: 14px; letter-spacing: 5px; font-weight: 700; display: flex; justify-content: space-between; }
+  .sec-banner .en { font-family: 'Playfair Display'; font-style: italic; font-size: 12px; letter-spacing: 2px; opacity: .7; }
+
+  .week-tl { margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid #000; }
+  .week-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; margin-top: 14px; }
+  .day-item { background: #fff; border: 1px solid #ddd; padding: 12px; }
+  .day-item .day { font-family: 'Playfair Display'; font-size: 22px; font-weight: 700; color: #1a3a5c; letter-spacing: 1px; }
+  .day-item .date { font-size: 9.5px; color: #777; letter-spacing: 2px; }
+  .day-item .ev { font-family: 'Noto Sans SC'; font-size: 12px; font-weight: 700; margin-top: 8px; line-height: 1.35; }
+  .day-item .desc { font-size: 10px; color: #444; margin-top: 4px; line-height: 1.6; }
+  .day-item .tag { display: inline-block; font-size: 9px; background: #1a3a5c; color: white; padding: 1px 6px; margin-top: 6px; letter-spacing: 1px; }
+
+  .bottom-strip { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .produced-list { }
+  .pl-item { display: grid; grid-template-columns: 32px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid #ddd; }
+  .pl-item:last-child { border-bottom: none; }
+  .pl-item .no { font-family: 'Playfair Display'; font-size: 22px; color: #1a3a5c; font-weight: 700; line-height: 1; }
+  .pl-item .ttl { font-family: 'Noto Sans SC'; font-size: 13px; font-weight: 700; }
+  .pl-item .desc { font-size: 10px; color: #555; margin-top: 3px; line-height: 1.6; }
+  .pl-item .by { font-size: 9px; color: #888; margin-top: 3px; }
+
+  .quote-wall { }
+  .qw-item { padding: 10px 0; border-bottom: 1px solid #ddd; display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: start; }
+  .qw-item:last-child { border-bottom: none; }
+  .qw-item .quote-text { font-size: 11px; line-height: 1.6; font-style: italic; }
+  .qw-item .src { font-size: 9.5px; color: #888; margin-top: 4px; letter-spacing: 1px; }
+
+  .page-foot { margin-top: 14px; padding-top: 8px; border-top: 1px solid #000; display: flex; justify-content: space-between; font-size: 10px; color: #555; letter-spacing: 2px; }
+  .page-foot .num { font-weight: 700; color: #1a3a5c; }
+
+  /* Page 2 */
+  .p2-header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 10px; border-bottom: 2px solid #000; }
+  .p2-header h2 { font-family: 'Noto Sans SC'; font-size: 44px; font-weight: 900; letter-spacing: 4px; }
+  .p2-header .deck { font-size: 13px; color: #555; letter-spacing: 2px; font-style: italic; margin-left: 14px; }
+  .p2-header .pgnum { font-family: 'Playfair Display'; font-size: 14px; }
+  .p2-header .pgnum b { color: #1a3a5c; }
+
+  .resource-section { margin-top: 18px; }
+  .res-banner { background: #b8924e; color: white; padding: 6px 12px; font-size: 13px; letter-spacing: 4px; font-weight: 700; }
+  .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  .res-card { padding: 12px 14px; background: #faf5e8; border-left: 3px solid #b8924e; }
+  .res-card .type { font-size: 9.5px; color: #b8924e; letter-spacing: 3px; font-weight: 700; }
+  .res-card h4 { font-family: 'Noto Sans SC'; font-size: 14px; font-weight: 900; margin-top: 3px; line-height: 1.35; }
+  .res-card .meta { font-size: 9.5px; color: #777; margin-top: 4px; }
+  .res-card p { font-size: 10.5px; line-height: 1.65; margin-top: 6px; color: #333; }
+  .res-card .by { font-size: 9.5px; color: #777; margin-top: 6px; font-style: italic; }
+
+  .sop-section { margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid #000; }
+  .sop-banner { background: #1a3a5c; color: white; padding: 8px 14px; font-size: 14px; letter-spacing: 4px; font-weight: 700; display: flex; justify-content: space-between; }
+  .sop-card { margin-top: 14px; padding: 16px 18px; background: #f3f5f9; border: 1px solid #1a3a5c; }
+  .sop-card .title { font-family: 'Noto Sans SC'; font-size: 17px; font-weight: 900; }
+  .sop-card .by { font-size: 10px; color: #555; margin-top: 4px; }
+  .sop-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 14px; }
+  .sop-step { padding: 10px; background: white; border-top: 3px solid #1a3a5c; }
+  .sop-step .no { font-family: 'Playfair Display'; font-size: 22px; font-weight: 700; color: #1a3a5c; }
+  .sop-step .ttl { font-family: 'Noto Sans SC'; font-size: 12px; font-weight: 700; margin-top: 4px; }
+  .sop-step .desc { font-size: 10px; color: #555; margin-top: 4px; line-height: 1.6; }
+
+  .qa-section { margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid #000; }
+  .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  .qa-card { padding: 12px 14px; background: #fff; border: 1px solid #ddd; }
+  .qa-card .q { font-family: 'Noto Sans SC'; font-size: 13px; font-weight: 900; line-height: 1.4; }
+  .qa-card .q::before { content: 'Q '; color: #b8924e; font-family: 'Playfair Display'; }
+  .qa-card .a { font-size: 10.5px; line-height: 1.7; margin-top: 8px; color: #333; }
+  .qa-card .a::before { content: 'A '; color: #1a3a5c; font-family: 'Playfair Display'; font-weight: 700; }
+  .qa-card .by { font-size: 9.5px; color: #888; margin-top: 6px; letter-spacing: 1px; }
+
+  .ppl-section { margin-top: 18px; }
+  .ppl-banner { background: #000; color: white; padding: 6px 12px; font-size: 13px; letter-spacing: 4px; font-weight: 700; }
+  .ppl-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 12px; }
+  .ppl-card { display: flex; gap: 10px; align-items: flex-start; }
+  .ppl-card .info { flex: 1; }
+  .ppl-card .name { font-family: 'Noto Sans SC'; font-size: 12px; font-weight: 900; }
+  .ppl-card .badge { display: inline-block; font-size: 9px; color: #b8924e; letter-spacing: 1.5px; }
+  .ppl-card .desc { font-size: 9.5px; color: #555; margin-top: 4px; line-height: 1.6; }
+
+  .colophon { margin-top: auto; padding-top: 12px; border-top: 2px solid #000; }
+  .colophon-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; font-size: 10px; line-height: 1.7; color: #444; }
+  .colophon-grid h5 { font-family: 'Noto Sans SC'; font-size: 11px; font-weight: 700; color: #000; margin-bottom: 4px; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="page">
+  <div class="top-rule">
+    <div class="masthead">
+      <div>
+        <div class="mast-name">AI 研习社周报</div>
+        <div class="mast-pinyin">AI · STUDY GROUP · WEEKLY</div>
+        <div class="mast-slogan">每周一份知识沉淀<br>把群聊里散落的干货存进笔记</div>
+      </div>
+      <div class="mast-box">
+        <span class="big">WEEK 20</span>
+        <div class="row"><span>2026.05.13</span><span>05.19</span></div>
+        <div class="row"><span>消息总数</span><span>4,892 条</span></div>
+        <div class="row"><span>参与成员</span><span>87 / 312</span></div>
+        <div class="row"><span>讨论话题</span><span>23 个</span></div>
+        <div class="row"><span>沉淀工作流</span><span>3 套</span></div>
+        <div class="row"><span>推荐资源</span><span>14 条</span></div>
+        <div class="row"><span>今日 共 2 版</span><span>第 1 版</span></div>
+      </div>
+      <div class="mast-right">
+        <div class="kicker">WEEK 20 · 本周头条</div>
+        <h1>把群聊里的干货沉淀下来，<br>一周等于读完一本书</h1>
+        <p class="opening">本周 312 人的群聊里，沉淀出 3 套可直接复用的工作流、14 条值得收藏的资源、47 条高价值讨论。如果不做这份周报，绝大部分会在三天后沉到聊天记录最底。这就是社群信息的常态——产生的速度远大于消化的速度。这份周报，是给"想真正用上这个群"的人准备的。每条信息都附带原话出处和发言人。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-row">
+    <div class="hero">
+      <div class="hero-eyebrow">HERO · 本周最重要讨论</div>
+      <div class="hero-title">Claude Skill 工程化讨论：从一次性脚本到可复用资产</div>
+      <div class="hero-deck">老王、陈默、Lina 三人持续四天的讨论，把 Skill 这个新概念从"高级 Prompt"升级成"可工程化的资产"。</div>
+      <div class="hero-meta">2026.05.14 14:23 — 2026.05.17 23:51 · 4 天 · 612 条消息</div>
+      <div class="hero-cast">
+        <div class="chip"><div class="avatar lg a1">王</div><div><b>老王</b><br><span style="font-size:9.5px;color:#777;">发起人</span></div></div>
+        <div class="chip"><div class="avatar lg a2">默</div><div><b>陈默</b><br><span style="font-size:9.5px;color:#777;">理论奠基</span></div></div>
+        <div class="chip"><div class="avatar lg a4">L</div><div><b>Lina</b><br><span style="font-size:9.5px;color:#777;">实战派</span></div></div>
+      </div>
+      <div class="hero-body">
+        <p>讨论从老王周三下午抛出的一个简单问题开始：「我每次都重新写 Prompt，有没有可能把它存下来复用？」陈默回了一句「这就是 Skill 的本质」，整个讨论瞬间被拉到一个新的层级。</p>
+        <p>陈默把 Skill 定义为三层结构：触发词（决定何时调用）、上下文（提供背景知识）、输出格式（约束行为）。这个三层模型成了后续所有讨论的脚手架，群里多次被引用。</p>
+        <p>Lina 紧接着贴出她做的两个 Skill 的目录结构，每个不到 200 行。她强调一个原则：Skill 的核心不是 SKILL.md，而是 references 文件夹里那些可被按需加载的子文档。</p>
+        <p>讨论最高潮在周五晚上。Lina 用 Skill 把一个原本 40 分钟的工作流压到 4 分钟，群里直接炸了。最后老王整理出一份《Skill 工程化清单》挂在群公告。</p>
+      </div>
+      <div class="quotes-box">
+        <div class="quote">"Skill 不是更高级的 Prompt，是把工作流变成可执行的资产。"<span class="src">— 陈默 · 05.14 16:08</span></div>
+        <div class="quote">"我每次写完一个 Skill，相当于给未来的自己留了一个员工。"<span class="src">— Lina · 05.15 23:31</span></div>
+        <div class="quote">"建议每个人做 Skill 之前先问自己：我会用它 10 次以上吗。"<span class="src">— 老王 · 05.17 09:14</span></div>
+      </div>
+      <div class="produced"><span class="label">PRODUCED</span> 《Skill 工程化清单 v1》已挂群公告 · 老王整理 · 9 条准则 + 3 个范例</div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-banner">本周精选 · TOP PICKS</div>
+      <div class="featured">
+        <span class="label">RESOURCE · 01</span>
+        <h4>Anthropic 官方 Skill 发布会回放</h4>
+        <p>1 小时干货，回答了 Skill 与 MCP 的关系、Skill 的最佳粒度、官方推荐的目录结构。强烈建议反复看。</p>
+        <p class="by">— 由 @陈默 周三晚上分享，群内点赞 47</p>
+      </div>
+      <div class="featured">
+        <span class="label">TOOL · 02</span>
+        <h4>vchat — 微信本地解密 CLI</h4>
+        <p>本地解密微信数据库，配合 Claude 可做群日报、聊天分析。开源、免费、不上云。</p>
+        <p class="by">— 由 @Lina 周四凌晨贴链接，已 14 人尝试</p>
+      </div>
+      <div class="featured">
+        <span class="label">DEBATE · 03</span>
+        <h4>"Skill 太多反而是负担"的争论</h4>
+        <p>周五讨论是否需要建立"Skill 管理系统"，分两派：少而精 vs 多而细。两边各有道理，未达共识。</p>
+        <p class="by">— 47 人参与，未结案</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-tl">
+    <div class="sec-banner"><span>本周时间线 · WEEK TIMELINE</span><span class="en">FIVE DAYS · TWENTY-THREE TOPICS</span></div>
+    <div class="week-grid">
+      <div class="day-item">
+        <div class="day">MON</div>
+        <div class="date">05.13</div>
+        <div class="ev">月度选题会</div>
+        <div class="desc">14 人参与，敲定 5 月研究主题为"Skill 工程化"，分四个子组深入。</div>
+        <span class="tag">组织</span>
+      </div>
+      <div class="day-item">
+        <div class="day">TUE</div>
+        <div class="date">05.14</div>
+        <div class="ev">Skill 定义之辩</div>
+        <div class="desc">陈默提出三层模型，被引用 38 次，成为本周讨论基础。</div>
+        <span class="tag">理论</span>
+      </div>
+      <div class="day-item">
+        <div class="day">WED</div>
+        <div class="date">05.15</div>
+        <div class="ev">Lina 实战分享</div>
+        <div class="desc">直播 40 分钟，从 0 到 1 演示 Skill 的工作流压缩。</div>
+        <span class="tag">实战</span>
+      </div>
+      <div class="day-item">
+        <div class="day">THU</div>
+        <div class="date">05.16</div>
+        <div class="ev">资源共享日</div>
+        <div class="desc">14 条优质资源被分享，最多一天，集中讨论 MCP vs Skill。</div>
+        <span class="tag">资源</span>
+      </div>
+      <div class="day-item">
+        <div class="day">FRI</div>
+        <div class="date">05.17</div>
+        <div class="ev">工程化清单成型</div>
+        <div class="desc">老王整理 9 条准则，挂群公告。本周讨论收尾。</div>
+        <span class="tag">沉淀</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-strip">
+    <div class="produced-list">
+      <div class="side-banner">本周产出 · DELIVERABLES</div>
+      <div class="pl-item">
+        <div class="no">01</div>
+        <div>
+          <div class="ttl">《Skill 工程化清单 v1》</div>
+          <div class="desc">9 条准则，覆盖触发词设计、references 拆分、版本管理。已挂群公告，可全文复制。</div>
+          <div class="by">作者：老王 / 完成：05.17</div>
+        </div>
+      </div>
+      <div class="pl-item">
+        <div class="no">02</div>
+        <div>
+          <div class="ttl">Lina 直播录屏《Skill 实战 40 分钟》</div>
+          <div class="desc">完整复现一个 Skill 从想法到落地全过程。已上传腾讯文档，群成员可访问。</div>
+          <div class="by">作者：Lina / 完成：05.15</div>
+        </div>
+      </div>
+      <div class="pl-item">
+        <div class="no">03</div>
+        <div>
+          <div class="ttl">本周精选资源合集（14 条）</div>
+          <div class="desc">从群聊里筛出的高质量资源汇总。包括官方视频、开源项目、争论好帖。</div>
+          <div class="by">整理：编辑组 / 完成：05.18</div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-wall">
+      <div class="side-banner">本周金句 · QUOTABLE</div>
+      <div class="qw-item">
+        <div class="avatar a2">默</div>
+        <div>
+          <div class="quote-text">"Skill 不是更高级的 Prompt，是把工作流变成可执行的资产。"</div>
+          <div class="src">陈默 · 05.14 16:08 · 被引 38 次</div>
+        </div>
+      </div>
+      <div class="qw-item">
+        <div class="avatar a4">L</div>
+        <div>
+          <div class="quote-text">"我每次写完一个 Skill，相当于给未来的自己留了一个员工。"</div>
+          <div class="src">Lina · 05.15 23:31 · 被引 21 次</div>
+        </div>
+      </div>
+      <div class="qw-item">
+        <div class="avatar a1">王</div>
+        <div>
+          <div class="quote-text">"建议每个人做 Skill 之前先问自己：我会用它 10 次以上吗。"</div>
+          <div class="src">老王 · 05.17 09:14 · 被引 17 次</div>
+        </div>
+      </div>
+      <div class="qw-item">
+        <div class="avatar a3">徐</div>
+        <div>
+          <div class="quote-text">"信息的归宿不该是聊天记录的最底。每周不沉淀一次，等于啥都没学。"</div>
+          <div class="src">徐工 · 05.16 21:47 · 被引 12 次</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-foot">
+    <span>AI 研习社周报 · AI STUDY GROUP WEEKLY</span>
+    <span>WEEK 20 · 2026.05.13 — 05.19</span>
+    <span class="num">第 1 版 · 头版</span>
+  </div>
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="page">
+  <div class="p2-header">
+    <div style="display:flex;align-items:baseline;">
+      <h2>知识沉淀</h2>
+      <span class="deck">RESOURCES · SOPs · Q&A · 本周高光人物</span>
+    </div>
+    <span class="pgnum">PAGE · <b>第 2 版</b></span>
+  </div>
+
+  <div class="resource-section">
+    <div class="res-banner">本周推荐资源 · 14 条精选其六 · CURATED RESOURCES</div>
+    <div class="res-grid">
+      <div class="res-card">
+        <div class="type">VIDEO · 视频</div>
+        <h4>Anthropic 官方 Skill 发布会回放</h4>
+        <div class="meta">YouTube · 62 分钟 · 中文字幕</div>
+        <p>官方一手解读，回答了 Skill 与 MCP 关系、最佳粒度、目录结构。是入门 Skill 工程化的最佳起点。</p>
+        <div class="by">@陈默 推荐 · 05.13 21:14</div>
+      </div>
+      <div class="res-card">
+        <div class="type">CODE · 开源</div>
+        <h4>vchat - 微信本地解密 CLI</h4>
+        <div class="meta">GitHub · ★ 2.4k · MIT 协议</div>
+        <p>本地解密微信数据库，命令行调用。配合 Claude 可做群日报、聊天分析。本周 14 人在群里反馈用上。</p>
+        <div class="by">@Lina 推荐 · 05.14 02:33</div>
+      </div>
+      <div class="res-card">
+        <div class="type">ARTICLE · 长文</div>
+        <h4>《我的第一个 Skill：从 5 小时到 5 分钟》</h4>
+        <div class="meta">公众号 · 阅读 8 分钟</div>
+        <p>非常具体的实操案例，把"每周整理周报"这个工作流压成 Skill 的全过程。代码与 prompt 全公开。</p>
+        <div class="by">@小满 推荐 · 05.15 14:21</div>
+      </div>
+      <div class="res-card">
+        <div class="type">DOC · 文档</div>
+        <h4>Anthropic Skills 官方目录结构规范</h4>
+        <div class="meta">docs.anthropic.com</div>
+        <p>SKILL.md / references / scripts / assets 各自的边界与最佳大小，官方推荐的版本管理方式。</p>
+        <div class="by">@老王 推荐 · 05.16 10:08</div>
+      </div>
+      <div class="res-card">
+        <div class="type">TOOL · 工具</div>
+        <h4>Skill Inspector · 检查器</h4>
+        <div class="meta">CLI 工具 · 跨平台</div>
+        <p>检查 Skill 的触发词冲突、references 引用完整性、frontmatter 合规。能在提交前发现 80% 的低级错误。</p>
+        <div class="by">@徐工 推荐 · 05.17 19:42</div>
+      </div>
+      <div class="res-card">
+        <div class="type">DEBATE · 争论</div>
+        <h4>「Skill 越多越好 vs 少而精」长帖</h4>
+        <div class="meta">即刻 · 47 楼跟帖</div>
+        <p>群里周五延伸到站外的争论。两边观点都很硬，没有结论但思路清晰。值得双方都看一遍。</p>
+        <div class="by">@阿哲 引发 · 05.17 22:15</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sop-section">
+    <div class="sop-banner"><span>本周 SOP · 工作流沉淀</span><span style="font-family:'Playfair Display';font-style:italic;font-size:11px;">COPY · PASTE · USE</span></div>
+    <div class="sop-card">
+      <div class="title">Skill 从 0 到 1 的四步法（Lina 直播整理）</div>
+      <div class="by">来源：05.15 23:30 Lina 直播 · 群内 47 人观看 · 经群成员投票确认可复用</div>
+      <div class="sop-steps">
+        <div class="sop-step">
+          <div class="no">01</div>
+          <div class="ttl">找一个会用 10 次以上的工作流</div>
+          <div class="desc">不要为了做 Skill 而做。先观察自己一周里重复了什么动作。重复 ≥ 10 次的才值得封装。</div>
+        </div>
+        <div class="sop-step">
+          <div class="no">02</div>
+          <div class="ttl">把工作流拆成"输入-中间步骤-输出"</div>
+          <div class="desc">在 SKILL.md 里写清楚：触发词是什么、要哪些输入、中间分几步、最后给什么。</div>
+        </div>
+        <div class="sop-step">
+          <div class="no">03</div>
+          <div class="ttl">把可复用的知识拆进 references/</div>
+          <div class="desc">SKILL.md 越短越好，知识全放 references。这样 Claude 才能按需加载，不挤占上下文。</div>
+        </div>
+        <div class="sop-step">
+          <div class="no">04</div>
+          <div class="ttl">跑三次真实场景验证</div>
+          <div class="desc">用三个不同的真实输入跑一遍，看哪些地方需要改。改完才能进 git，进了 git 才算正式上线。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qa-section">
+    <div class="sec-banner"><span>本周 Q&A · 高价值问答</span><span class="en">QUESTIONS ANSWERED BY THE GROUP</span></div>
+    <div class="qa-grid">
+      <div class="qa-card">
+        <div class="q">SKILL.md 应该写多长？</div>
+        <div class="a">越短越好。陈默给的参考是 200 行以内，超过就该拆 references。SKILL.md 是 Claude 每次都会读的，长了会挤占上下文。</div>
+        <div class="by">提问：@阿哲 · 回答：@陈默 · 05.14</div>
+      </div>
+      <div class="qa-card">
+        <div class="q">Skill 之间能互相调用吗？</div>
+        <div class="a">技术上可以，但不建议链式过长。Lina 的经验：超过两层会让 Claude 迷失。最好让每个 Skill 自包含。</div>
+        <div class="by">提问：@徐工 · 回答：@Lina · 05.15</div>
+      </div>
+      <div class="qa-card">
+        <div class="q">Skill 和 MCP 的区别？</div>
+        <div class="a">Skill 是"做事方法"，MCP 是"调用工具"。Skill 可以用 MCP 也可以不用。如果你需要 Claude 知道"怎么做"，用 Skill；需要它能"做什么"，用 MCP。</div>
+        <div class="by">提问：@小满 · 回答：@陈默 · 05.16</div>
+      </div>
+      <div class="qa-card">
+        <div class="q">怎么判断一个 Skill 是不是好 Skill？</div>
+        <div class="a">老王标准：1）一年后你回头看还想用；2）能教别人用；3）不用每次给 Claude 解释一遍前提。三条都满足才算成熟。</div>
+        <div class="by">提问：@豆豆 · 回答：@老王 · 05.17</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ppl-section">
+    <div class="ppl-banner">本周高光人物 · WEEKLY HIGHLIGHTS</div>
+    <div class="ppl-grid">
+      <div class="ppl-card">
+        <div class="avatar lg a2">默</div>
+        <div class="info"><div class="name">陈默</div><div class="badge">理论奠基者</div><div class="desc">三层模型成本周脚手架，被引用 38 次</div></div>
+      </div>
+      <div class="ppl-card">
+        <div class="avatar lg a4">L</div>
+        <div class="info"><div class="name">Lina</div><div class="badge">实战派</div><div class="desc">一场 40 分钟直播让群内 14 人开始动手</div></div>
+      </div>
+      <div class="ppl-card">
+        <div class="avatar lg a1">王</div>
+        <div class="info"><div class="name">老王</div><div class="badge">沉淀者</div><div class="desc">9 条工程化清单挂群公告</div></div>
+      </div>
+      <div class="ppl-card">
+        <div class="avatar lg a3">徐</div>
+        <div class="info"><div class="name">徐工</div><div class="badge">工具控</div><div class="desc">推荐 Skill Inspector 解决 80% 低级错误</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="colophon">
+    <div class="colophon-grid">
+      <div>
+        <h5>关于本周报</h5>
+        从 4,892 条聊天里筛出 47 条高价值讨论，再压成你正在看的这两版。整个流程由 Skill 自动完成，本期人工编辑用时 12 分钟。
+      </div>
+      <div>
+        <h5>下期看点</h5>
+        预计 5.20-5.26：MCP 与 Skill 的边界、Skill 商业化讨论（已有 3 人提出付费 Skill 思路）、新人入群第一周读什么。
+      </div>
+      <div>
+        <h5>署名 · 订阅</h5>
+        AI 研习社周报 · WEEK 20<br>
+        编辑组：老王 / Lina / 小满<br>
+        想入群：群公告链接或扫底部二维码。
+      </div>
+    </div>
+  </div>
+
+  <div class="page-foot">
+    <span>AI 研习社周报 · AI STUDY GROUP WEEKLY</span>
+    <span>WEEK 20 · 共 2 版</span>
+    <span class="num">第 2 版 · 沉淀</span>
+  </div>
+</div>
+
+</body>
+</html>
